@@ -1,0 +1,31 @@
+name: TinyASR
+version: 0.2.0
+slug: tinyasr
+description: Fast offline speech-to-text on the CPU, for 75 languages
+url: https://github.com/jarekmor/TinyASR_HomeAssistant
+image: ghcr.io/jarekmor/tinyasr-homeassistant
+arch:
+  - amd64
+  - aarch64
+init: false
+discovery:
+  - wyoming
+ports:
+  10300/tcp: null
+backup_exclude:
+  - models*
+options:
+  model: pl-cs-sk
+  threads: 4
+  beam: 4
+  phrases: []
+  debug: false
+schema:
+  # every model of TINYASR_REV; the image build stops if this list no longer fits
+  model: list(am|ar|be|bg-sr-hr-bs-sl-mk|bn|el|en-es-it-pt|en-fa|en-km|en-ru-uk|fa|fr-de|gu-bn-pa-si-or-as|he|hi-mr-ur|hu-fi-et|id-ms|ja|ka-hy|kk-ky|ko|ku|lt-lv|mn|my|nl-sv-no-da-is-af|pl-cs-sk|ro-sq|ta-te-kn-ml|tg|th-lo|tk|tr-az|tt-ba|uz|vi|yue|zh)
+  language: str?
+  threads: int(1,64)
+  beam: int(1,4)
+  phrases:
+    - str
+  debug: bool

@@ -5,7 +5,16 @@
 Polish (also Czech and Slovak) speech-to-text for Home Assistant: [TinyASR](https://github.com/dkaraush/tinyasr)
 served over the [Wyoming](https://github.com/OHF-Voice/wyoming) protocol. CPU only.
 
-## Run
+## Home Assistant app
+
+On Home Assistant OS, install it as an app (add-on), with the model and settings chosen in the UI:
+
+[![Add this repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fjarekmor%2FTinyASR_HomeAssistant)
+
+Or add `https://github.com/jarekmor/TinyASR_HomeAssistant` under Settings → Apps → App store → ⋮ → Repositories. Then
+install **TinyASR** and follow its [documentation](tinyasr/DOCS.md). The rest of this page is about Docker Compose.
+
+## Run with Docker Compose
 
 On a machine Home Assistant can reach (or the one it runs on), with Git and Docker Compose:
 
@@ -88,7 +97,7 @@ In `command:` in `compose.yaml`; apply with `docker compose up -d`.
 | `--debug` | off | log what was said |
 
 Newer TinyASR: change `TINYASR_REV` in the `Dockerfile` (if the build then stops at `git apply`, the patch needs
-updating).
+updating; if it stops at the list of models, update `model:` in `tinyasr/config.yaml`).
 
 ## Development
 
@@ -106,6 +115,10 @@ updating).
 
     # two versions side by side, on ports 10300 and 10301
     uv run --no-project --with wyoming tests/compare.py 127.0.0.1 10300 10301 testdata
+
+The Home Assistant app is in `tinyasr/`; its image is the `homeassistant` target of the `Dockerfile`. To release a
+version, set it in `Cargo.toml`, `Cargo.lock`, `compose.yaml` and `tinyasr/config.yaml`, add it to
+`tinyasr/CHANGELOG.md`, and push the tag (`v0.2.0`): `.github/workflows/app.yaml` then publishes the image.
 
 ## Licence
 

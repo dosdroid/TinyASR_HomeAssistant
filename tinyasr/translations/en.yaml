@@ -1,0 +1,23 @@
+configuration:
+  model:
+    name: Model
+    description: >-
+      Named after its languages. Downloaded (30 to 40 MB) the first time it is used, then kept.
+      The documentation lists the languages of each model.
+  language:
+    name: Language
+    description: Used when Home Assistant names none. Empty means the model's first language.
+  threads:
+    name: CPU threads
+    description: At most the number of fast cores.
+  beam:
+    name: Beam size
+    description: 1 is fastest, 4 most accurate.
+  phrases:
+    name: Phrases
+    description: Words and names to favour, such as devices, rooms and scenes. Only add what is misheard.
+  debug:
+    name: Debug log
+    description: Write what was said to the log.
+network:
+  10300/tcp: Wyoming protocol, only needed by clients outside Home Assistant. It has no password.

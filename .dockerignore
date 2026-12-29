@@ -3,3 +3,5 @@
 !Cargo.lock
 !src
 !patches
+!tinyasr/config.yaml
+!tinyasr/run.sh

@@ -1,0 +1,90 @@
+# The Home Assistant app's image: built for pull requests, published for release tags (v1.2.3).
+# Run by hand, it publishes the version in tinyasr/config.yaml again.
+name: Home Assistant app
+
+on:
+  push:
+    tags: ["v*"]
+  pull_request:
+    paths: [Dockerfile, .dockerignore, Cargo.*, src/**, patches/**, tinyasr/**, .github/workflows/app.yaml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      image: ${{ steps.config.outputs.image }}
+      version: ${{ steps.config.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check that the versions agree
+        id: config
+        run: |
+          image=$(sed -n 's/^image: //p' tinyasr/config.yaml)
+          version=$(sed -n 's/^version: //p' tinyasr/config.yaml)
+          cargo=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml)
+          if [ "$version" != "$cargo" ]; then
+            echo "::error::tinyasr/config.yaml has version $version, Cargo.toml $cargo"
+            exit 1
+          fi
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::the tag is $GITHUB_REF_NAME, tinyasr/config.yaml has version $version"
+            exit 1
+          fi
+          echo "image=$image" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: check
+    strategy:
+      matrix:
+        include:
+          - { arch: amd64, runner: ubuntu-24.04 }
+          - { arch: aarch64, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.runner }}
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        if: github.event_name != 'pull_request'
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          target: homeassistant
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: ${{ needs.check.outputs.image }}:${{ needs.check.outputs.version }}-${{ matrix.arch }}
+          labels: |
+            io.hass.type=app
+            io.hass.arch=${{ matrix.arch }}
+            io.hass.version=${{ needs.check.outputs.version }}
+            org.opencontainers.image.title=TinyASR
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.version=${{ needs.check.outputs.version }}
+            org.opencontainers.image.licenses=GPL-3.0-or-later
+
+  publish:
+    if: github.event_name != 'pull_request'
+    needs: [check, build]
+    runs-on: ubuntu-latest
+    permissions:
+      packages: write
+    steps:
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - name: Join both architectures under the version's tag
+        env:
+          IMAGE: ${{ needs.check.outputs.image }}:${{ needs.check.outputs.version }}
+        run: docker buildx imagetools create --tag "$IMAGE" "$IMAGE-amd64" "$IMAGE-aarch64"

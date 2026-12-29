@@ -22,6 +22,25 @@ COPY Cargo.toml Cargo.lock ./
 COPY src ./src
 RUN cargo build --release --locked
 
+# The Home Assistant app (docker build --target homeassistant); its models are downloaded at run time, by run.sh.
+FROM build AS index
+COPY tinyasr/config.yaml ./
+# git's ids of the models, to check the downloads; the build stops here if the app's list of models is out of date
+RUN mkdir /index \
+    && git -C vendor/tinyasr rev-parse HEAD > /index/rev \
+    && git -C vendor/tinyasr ls-tree HEAD models/ > /index/models \
+    && sed -n 's/^  model: list(\(.*\))$/\1/p' config.yaml | tr '|' '\n' | sort > /tmp/offered \
+    && sed -n 's/.*models\/\(.*\)\.tzf\.gz$/\1/p' /index/models | sort | diff /tmp/offered -
+
+FROM ghcr.io/home-assistant/base-debian:bookworm AS homeassistant
+COPY --from=build /src/target/release/wyoming-tinyasr /usr/bin/wyoming-tinyasr
+COPY --from=build /models/silero_vad.onnx /usr/share/tinyasr/
+COPY --from=index /index /usr/share/tinyasr
+COPY tinyasr/run.sh /run.sh
+ENV MALLOC_ARENA_MAX=2
+CMD ["/run.sh"]
+
+# The plain server, for Docker Compose
 FROM gcr.io/distroless/cc-debian12:nonroot
 COPY --from=build /src/target/release/wyoming-tinyasr /usr/bin/wyoming-tinyasr
 COPY --from=build /models /models
