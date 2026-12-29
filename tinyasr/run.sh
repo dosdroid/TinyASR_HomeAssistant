@@ -29,6 +29,14 @@ fi
 
 args=(--model "$file" --vad /usr/share/tinyasr/silero_vad.onnx --threads "$(option threads)" --beam "$(option beam)")
 language=$(option language)
+# short names for languages the models only have under longer codes
+case $language in
+    no) language=no-Bokmål ;;
+    nn) language=no-Nynorsk ;;
+    zh) language=zh-Hans ;;
+    uz) language=uz-Latn ;;
+    ku) language=ku-Kurmanji ;;
+esac
 [ -z "$language" ] || args+=(--language "$language")
 [ -z "$(option debug)" ] || args+=(--debug)
 jq -r '.phrases[]?' /data/options.json > /tmp/phrases

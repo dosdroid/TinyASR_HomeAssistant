@@ -6,7 +6,7 @@ configuration:
       The documentation lists the languages of each model.
   language:
     name: Language
-    description: Used when Home Assistant names none. Empty means the model's first language.
+    description: Used when Home Assistant names none. Must be one of the model's; empty means its first.
   threads:
     name: CPU threads
     description: At most the number of fast cores.

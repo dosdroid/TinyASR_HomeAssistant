@@ -5,14 +5,31 @@
 Polish (also Czech and Slovak) speech-to-text for Home Assistant: [TinyASR](https://github.com/dkaraush/tinyasr)
 served over the [Wyoming](https://github.com/OHF-Voice/wyoming) protocol. CPU only.
 
-## Home Assistant app
+## Install
 
-On Home Assistant OS, install it as an app (add-on), with the model and settings chosen in the UI:
+There are two ways: as a Home Assistant app (add-on), with everything set in the UI, or with
+[Docker Compose](#run-with-docker-compose) if your Home Assistant has no apps (Home Assistant Container) or you want
+the server on another machine.
 
-[![Add this repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fjarekmor%2FTinyASR_HomeAssistant)
+### Home Assistant app
 
-Or add `https://github.com/jarekmor/TinyASR_HomeAssistant` under Settings → Apps → App store → ⋮ → Repositories. Then
-install **TinyASR** and follow its [documentation](tinyasr/DOCS.md). The rest of this page is about Docker Compose.
+For Home Assistant OS, on a 64-bit Intel, AMD or ARM machine.
+
+1. Add this repository to Home Assistant:
+
+   [![Add this repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fjarekmor%2FTinyASR_HomeAssistant)
+
+   Or by hand: Settings → Apps → App store → ⋮ → Repositories, and add
+   `https://github.com/jarekmor/TinyASR_HomeAssistant`.
+2. In the app store, open **TinyASR** and click **Install**.
+3. For Polish, Czech or Slovak, go on to the next step. For another language, choose its model under **Configuration**:
+   there are 38, for 75 languages ([list](tinyasr/DOCS.md#models)).
+4. Click **Start**. The first start downloads the model (30 to 40 MB); afterwards the app works offline.
+5. Settings → Devices & services: Home Assistant has discovered **TinyASR**. Click **Add**.
+6. Settings → Voice assistants → your assistant: choose your language, and **tinyasr** as speech-to-text.
+
+Home Assistant shows updates like those of any other app. All options are described in the
+[app's documentation](tinyasr/DOCS.md).
 
 ## Run with Docker Compose
 
@@ -38,6 +55,8 @@ To update, run `git pull` and `docker compose up -d --build` in the same folder.
 or `compose.yaml`, `git stash` before and `git stash pop` after `git pull` keeps your changes.
 
 ## Language
+
+This and the next sections are about Docker Compose; the app has these settings in its UI.
 
 **Czech or Slovak:** the default model already has them. Choose the language in Home Assistant, under Settings → Voice
 assistants → your assistant. The server follows it.

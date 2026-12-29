@@ -23,7 +23,8 @@ options:
 schema:
   # every model of TINYASR_REV; the image build stops if this list no longer fits
   model: list(am|ar|be|bg-sr-hr-bs-sl-mk|bn|el|en-es-it-pt|en-fa|en-km|en-ru-uk|fa|fr-de|gu-bn-pa-si-or-as|he|hi-mr-ur|hu-fi-et|id-ms|ja|ka-hy|kk-ky|ko|ku|lt-lv|mn|my|nl-sv-no-da-is-af|pl-cs-sk|ro-sq|ta-te-kn-ml|tg|th-lo|tk|tr-az|tt-ba|uz|vi|yue|zh)
-  language: str?
+  # every code the models have, and the short names run.sh maps to one
+  language: list(af|am|ar|ar-DZ|ar-EG|ar-Gulf|ar-IQ|ar-Levantine|ar-LY|ar-MA|ar-MR|ar-SD|ar-TN|ar-YE|as|az|ba|be|bg|bn|bs|cs|da|de|el|en|es|et|fa|fi|fr|gu|he|hi|hi-Deva|hr|hu|hy|id|is|it|ja|ja-Hira|ja-Kana|ka|kk|km|kn|ko|ku|ku-Kurmanji|ku-Sorani|ky|lo|lt|lv|mk|ml|mn|mr|mr-Deva|ms|my|nl|nn|no|no-Bokmål|no-Nynorsk|or|pa|pl|pt|ro|ru|si|sk|sl|sq|sr|sr_latn|sv|ta|te|tg|th|tk|tr|tt|uk|ur|uz|uz-Cyrl|uz-Latin-Russian|uz-Latn|vi|yue|zh|zh-Hans|zh-Hant)?
   threads: int(1,64)
   beam: int(1,4)
   phrases:

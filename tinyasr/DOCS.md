@@ -15,7 +15,7 @@ sees the new languages.
 | option | default | |
 |---|---|---|
 | Model | `pl-cs-sk` | see below; a model already downloaded is kept when you switch |
-| Language | the model's first | used when Home Assistant names none; a code from the table below |
+| Language | the model's first | used when Home Assistant names none; must be one of the chosen model's, see below |
 | CPU threads | 4 | at most the number of fast cores |
 | Beam size | 4 | 1 is fastest, 4 most accurate |
 | Phrases | | words and names to favour: devices, rooms, scenes. Only add what is misheard |
@@ -66,6 +66,10 @@ model could not be downloaded.
 | `vi` | Vietnamese `vi` |
 | `yue` | Cantonese `yue` |
 | `zh` | Chinese: Simplified `zh-Hans`, Traditional `zh-Hant` |
+
+The Language option also has short names: `no` is `no-Bokmål`, `nn` is `no-Nynorsk`, `zh` is `zh-Hans`, `uz` is `uz-Latn`
+and `ku` is `ku-Kurmanji`. The list shows the languages of all models; the app stops if the chosen one is not in the
+model.
 
 One app runs one model. This project is tested mainly in Polish.
 
