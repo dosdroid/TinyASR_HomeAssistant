@@ -1,9 +1,9 @@
-name: TinyASR
+name: TinyASR (test)
 version: 0.2.0
 slug: tinyasr
 description: Fast offline speech-to-text on the CPU, for 75 languages
-url: https://github.com/jarekmor/TinyASR_HomeAssistant
-image: ghcr.io/jarekmor/tinyasr-homeassistant
+url: https://github.com/dosdroid/TinyASR_HomeAssistant
+image: ghcr.io/dosdroid/tinyasr-homeassistant
 arch:
   - amd64
   - aarch64

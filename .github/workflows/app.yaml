@@ -4,7 +4,7 @@ name: Home Assistant app
 
 on:
   push:
-    tags: ["v*"]
+    branches: [test-ha-app]
   pull_request:
     paths: [Dockerfile, .dockerignore, Cargo.*, src/**, patches/**, tinyasr/**, .github/workflows/app.yaml]
   workflow_dispatch:
