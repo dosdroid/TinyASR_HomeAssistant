@@ -5,6 +5,9 @@
 Polish (also Czech and Slovak) speech-to-text for Home Assistant: [TinyASR](https://github.com/dkaraush/tinyasr)
 served over the [Wyoming](https://github.com/OHF-Voice/wyoming) protocol. CPU only.
 
+This is the `test-ha-app` branch of the dosdroid fork, for testing the Home Assistant app before it goes to
+[the original project](https://github.com/jarekmor/TinyASR_HomeAssistant). The app is called **TinyASR (test)** here.
+
 ## Install
 
 There are two ways: as a Home Assistant app (add-on), with everything set in the UI, or with
@@ -17,25 +20,27 @@ For Home Assistant OS, on a 64-bit Intel, AMD or ARM machine.
 
 1. Add this repository to Home Assistant:
 
-   [![Add this repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fjarekmor%2FTinyASR_HomeAssistant)
+   [![Add this repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fdosdroid%2FTinyASR_HomeAssistant%23test-ha-app)
 
    Or by hand: Settings → Apps → App store → ⋮ → Repositories, and add
-   `https://github.com/jarekmor/TinyASR_HomeAssistant`.
-2. In the app store, open **TinyASR** and click **Install**.
+   `https://github.com/dosdroid/TinyASR_HomeAssistant#test-ha-app`. Keep `#test-ha-app`: the fork's `main` branch has
+   no app.
+2. In the app store, open **TinyASR (test)** and click **Install**.
 3. For Polish, Czech or Slovak, go on to the next step. For another language, choose its model under **Configuration**:
    there are 38, for 75 languages ([list](tinyasr/DOCS.md#models)).
 4. Click **Start**. The first start downloads the model (30 to 40 MB); afterwards the app works offline.
-5. Settings → Devices & services: Home Assistant has discovered **TinyASR**. Click **Add**.
+5. Settings → Devices & services: Home Assistant has discovered **TinyASR (test)**. Click **Add**.
 6. Settings → Voice assistants → your assistant: choose your language, and **tinyasr** as speech-to-text.
 
-Home Assistant shows updates like those of any other app. All options are described in the
+Home Assistant shows an update only when the version number changes. A test build published under the same version
+needs the app uninstalled and installed again. All options are described in the
 [app's documentation](tinyasr/DOCS.md).
 
 ## Run with Docker Compose
 
 On a machine Home Assistant can reach (or the one it runs on), with Git and Docker Compose:
 
-    git clone https://github.com/jarekmor/TinyASR_HomeAssistant.git
+    git clone -b test-ha-app https://github.com/dosdroid/TinyASR_HomeAssistant.git
     cd TinyASR_HomeAssistant
     docker compose up -d --build
     docker compose logs -f
@@ -135,9 +140,13 @@ updating; if it stops at the list of models, update `model:` in `tinyasr/config.
     # two versions side by side, on ports 10300 and 10301
     uv run --no-project --with wyoming tests/compare.py 127.0.0.1 10300 10301 testdata
 
-The Home Assistant app is in `tinyasr/`; its image is the `homeassistant` target of the `Dockerfile`. To release a
-version, set it in `Cargo.toml`, `Cargo.lock`, `compose.yaml` and `tinyasr/config.yaml`, add it to
-`tinyasr/CHANGELOG.md`, and push the tag (`v0.2.0`): `.github/workflows/app.yaml` then publishes the image.
+The Home Assistant app is in `tinyasr/`; its image is the `homeassistant` target of the `Dockerfile`. On this
+branch, every push to `test-ha-app` makes `.github/workflows/app.yaml` build the image and publish it as
+`ghcr.io/dosdroid/tinyasr-homeassistant`, under the version in `tinyasr/config.yaml`; tags publish nothing. A push
+without a new version replaces the published image.
+
+For a new version, set it in `Cargo.toml`, `Cargo.lock`, `compose.yaml` and `tinyasr/config.yaml`, and add it to
+`tinyasr/CHANGELOG.md`.
 
 ## Licence
 
