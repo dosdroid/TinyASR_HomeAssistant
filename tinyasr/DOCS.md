@@ -18,13 +18,32 @@ sees the new languages.
 | Language | the model's first | used when Home Assistant names none; must be one of the chosen model's, see below |
 | CPU threads | 4 | at most the number of fast cores |
 | Beam size | 4 | 1 is fastest, 4 most accurate |
-| Phrases | | words and names to favour: devices, rooms, scenes. Only add what is misheard |
+| Phrases | | words and names to favour: devices, rooms, scenes. Only add what is misheard, see below |
 | Delete unused models | on | delete downloaded models that have not been in use for a while; never the current one |
 | Days before deletion | 14 | counted from when the model was last in use; going back to a deleted model downloads it again |
 | Debug log | off | log what was said |
 
 If the app stops right after starting, look at its log: most likely the language is not one of the model's, or the
 model could not be downloaded.
+
+## Phrases
+
+If names of devices, rooms or scenes are often misheard, add them under **Configuration** → **Phrases**, each as a
+separate entry. Then save and restart the app. Or choose ⋮ → **Edit in YAML** and write them as a list:
+
+```yaml
+phrases:
+  - włącz
+  - wyłącz
+  - lampa w salonie
+```
+
+The line in the log that starts with `listening on` ends with the number of phrases, here `phrases: 3`.
+
+- Keep the list short, and only add what is misheard: TinyASR leans towards these words, so a long list can cause new
+  mistakes.
+- With a beam size of 1, phrases are ignored.
+- To see what was understood, turn on **Debug log** for a while.
 
 ## Models
 
@@ -74,6 +93,11 @@ and `ku` is `ku-Kurmanji`. The list shows the languages of all models; the app s
 model.
 
 One app runs one model. This project is tested mainly in Polish.
+
+## Hardware
+
+Made for 64-bit Intel and AMD machines. 64-bit ARM (`aarch64`, such as Raspberry Pi 4 and 5) is experimental: nobody has
+confirmed yet that it works there. Reports are welcome.
 
 ## Network
 

@@ -22,6 +22,7 @@ if [ ! -f "$file" ]; then
     got=$({ printf 'blob %d\0' "$(stat -c %s "$dir/download")"; cat "$dir/download"; } | sha1sum | cut -d' ' -f1)
     [ "$got" = "$id" ] || bashio::exit.nok "The downloaded model is damaged. Restart the app to try again."
     gunzip -c "$dir/download" > "$dir/unpacked"
+    sync "$dir/unpacked" # so that a power cut cannot leave a half-written model under the final name
     mv "$dir/unpacked" "$file"
     # the download, and this model's older versions
     find "$dir" -type f ! -name "$id.tzf" -delete

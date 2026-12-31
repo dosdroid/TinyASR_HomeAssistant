@@ -1,5 +1,5 @@
 # Changelog
 
-## 0.2.0
+## 0.3.0
 
-- First version as a Home Assistant app.
+- First version as a Home Assistant app, built by dosdroid.
