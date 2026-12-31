@@ -13,7 +13,8 @@ the server on another machine.
 
 ### Home Assistant app
 
-For Home Assistant OS, on a 64-bit Intel, AMD or ARM machine.
+For Home Assistant OS, on a 64-bit Intel or AMD machine. 64-bit ARM (such as Raspberry Pi 4 and 5) is experimental: the
+app is built for it, but nobody has confirmed yet that it works there.
 
 1. Add this repository to Home Assistant:
 
@@ -137,7 +138,7 @@ updating; if it stops at the list of models, update `model:` in `tinyasr/config.
 
 The Home Assistant app is in `tinyasr/`; its image is the `homeassistant` target of the `Dockerfile`. To release a
 version, set it in `Cargo.toml`, `Cargo.lock`, `compose.yaml` and `tinyasr/config.yaml`, add it to
-`tinyasr/CHANGELOG.md`, and push the tag (`v0.2.0`): `.github/workflows/app.yaml` then publishes the image.
+`tinyasr/CHANGELOG.md`, and push the tag (`v0.3.0`): `.github/workflows/app.yaml` then publishes the image.
 
 ## Licence
 

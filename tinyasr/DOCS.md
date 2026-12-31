@@ -73,6 +73,11 @@ model.
 
 One app runs one model. This project is tested mainly in Polish.
 
+## Hardware
+
+Made for 64-bit Intel and AMD machines. 64-bit ARM (`aarch64`, such as Raspberry Pi 4 and 5) is experimental: nobody has
+confirmed yet that it works there. Reports are welcome.
+
 ## Network
 
 Home Assistant reaches the app without an open port. Open port 10300 only for other Wyoming clients, and only inside

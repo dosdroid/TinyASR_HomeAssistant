@@ -1,7 +1,7 @@
 name: TinyASR
-version: 0.2.0
+version: 0.3.0
 slug: tinyasr
-description: Fast offline speech-to-text on the CPU, for 75 languages
+description: Fast local speech-to-text on the CPU, for 75 languages
 url: https://github.com/jarekmor/TinyASR_HomeAssistant
 image: ghcr.io/jarekmor/tinyasr-homeassistant
 arch:

@@ -1,7 +1,7 @@
 services:
   tinyasr:
     build: .
-    image: wyoming-tinyasr:0.2.0
+    image: wyoming-tinyasr:0.3.0
     container_name: wyoming-tinyasr
     init: true
     restart: unless-stopped
