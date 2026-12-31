@@ -5,6 +5,14 @@
 Polish (also Czech and Slovak) speech-to-text for Home Assistant: [TinyASR](https://github.com/dkaraush/tinyasr)
 served over the [Wyoming](https://github.com/OHF-Voice/wyoming) protocol. CPU only.
 
+## What you need
+
+- **Home Assistant**, and a 64-bit Intel or AMD machine to run TinyASR on. No graphics card.
+- **Something to speak to:** the Home Assistant app on your phone, a Home Assistant Voice Preview Edition, or another
+  voice satellite, such as an ESP32 board with ESPHome. Google Home and Nest speakers don't work as microphones here:
+  they send what they hear only to Google. Home Assistant can still play sound on them.
+- **For spoken answers,** a text-to-speech engine, such as Piper. TinyASR only turns speech into text.
+
 ## Install
 
 There are two ways: as a Home Assistant app (add-on), with everything set in the UI, or with
@@ -54,6 +62,60 @@ Wyoming has no password or encryption: don't expose port 10300 to the internet.
 
 To update, run `git pull` and `docker compose up -d --build` in the same folder. If you have changed `phrases.txt`
 or `compose.yaml`, `git stash` before and `git stash pop` after `git pull` keeps your changes.
+
+## Check that it works
+
+Say something to your assistant, then look at the log: the app's **Log** tab, or `docker compose logs -f`.
+
+    listening on 0.0.0.0:10300; languages: pl, cs, sk; default: pl; threads: 4; beam: 4; phrases: 2
+    pl: 4.6 s of audio in 686 ms
+
+The first line means that the server is ready. After that there is one line for each time you speak: here, 4.6 seconds
+of Polish took about 0.7 seconds to recognise. To see the text too, turn on **Debug log** in the app, or add
+`"--debug"` to `command:` in `compose.yaml` and run `docker compose up -d`. Turn it off afterwards: the log then holds
+everything that was said.
+
+## Troubleshooting
+
+**Home Assistant can't connect (Docker Compose).** Check that the server runs (`docker compose ps`), that you gave the
+address of the machine it runs on, and that the machine's firewall lets Home Assistant reach port 10300. Home Assistant
+doesn't discover this version by itself; add it by hand, as described above.
+
+**The server stops, or keeps restarting, right after starting.** The log says why. The most common reasons:
+
+- `language "en" is not supported, only: pl, cs, sk`: the language and the model don't go together. Change one of them.
+- `The download failed` (app): the first start with a model needs internet access.
+
+**You can't choose tinyasr or your language in the assistant.** The model doesn't have that language, or Home Assistant
+still has the old list: reload the TinyASR entry under Wyoming Protocol.
+
+**No new line in the log when you speak.** The sound doesn't reach the server. Check that **tinyasr** is the
+speech-to-text of the assistant you are using, and that the microphone works.
+
+**Words are misheard.** Turn on the debug log to see the text. Add names that are often wrong to the phrases
+([app](tinyasr/DOCS.md#phrases), or `phrases.txt` and then `docker compose restart`), and speak closer to the
+microphone.
+
+**The text is right, but nothing happens.** Then speech recognition did its part, and Home Assistant didn't match the
+sentence. Check the device's name, that it is exposed to the assistant, and give it aliases.
+
+**It is slow.** Set the threads to the number of fast cores, not more. A lower beam size is faster, but less accurate.
+
+## Speed and accuracy
+
+Measured in Polish, with the default settings:
+
+| CPU | a short command (about 3 s of audio) |
+|---|---|
+| Intel Celeron J4105 | 0.5 to 0.7 s |
+| AMD Ryzen 7 7800X3D | about 0.05 s |
+
+- 40 recordings of people reading sentences ([FLEURS](https://huggingface.co/datasets/google/fleurs)): 6.8% of the
+  words were wrong.
+- 16 smart home commands, spoken by a synthetic voice: 14 were exactly right.
+
+These are small tests, in good recording conditions. Expect more mistakes with noise or a distant microphone, and other
+results in other languages.
 
 ## Language
 
@@ -139,6 +201,10 @@ updating; if it stops at the list of models, update `model:` in `tinyasr/config.
 The Home Assistant app is in `tinyasr/`; its image is the `homeassistant` target of the `Dockerfile`. To release a
 version, set it in `Cargo.toml`, `Cargo.lock`, `compose.yaml` and `tinyasr/config.yaml`, add it to
 `tinyasr/CHANGELOG.md`, and push the tag (`v0.3.0`): `.github/workflows/app.yaml` then publishes the image.
+
+## Thanks
+
+To [dosdroid](https://github.com/dosdroid), who built the Home Assistant app.
 
 ## Licence
 
