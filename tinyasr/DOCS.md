@@ -14,11 +14,13 @@ sees the new languages.
 
 | option | default | |
 |---|---|---|
-| Model | `pl-cs-sk` | see below; a model already downloaded is kept when you switch |
+| Model | `pl-cs-sk` | see below |
 | Language | the model's first | used when Home Assistant names none; must be one of the chosen model's, see below |
 | CPU threads | 4 | at most the number of fast cores |
 | Beam size | 4 | 1 is fastest, 4 most accurate |
 | Phrases | | words and names to favour: devices, rooms, scenes. Only add what is misheard |
+| Delete unused models | on | delete downloaded models that have not been in use for a while; never the current one |
+| Days before deletion | 14 | counted from when the model was last in use; going back to a deleted model downloads it again |
 | Debug log | off | log what was said |
 
 If the app stops right after starting, look at its log: most likely the language is not one of the model's, or the
