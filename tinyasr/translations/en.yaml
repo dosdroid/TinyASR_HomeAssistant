@@ -2,7 +2,7 @@ configuration:
   model:
     name: Model
     description: >-
-      Named after its languages. Downloaded (30 to 40 MB) the first time it is used, then kept.
+      Named after its languages. Downloaded (30 to 40 MB) the first time it is used.
       The documentation lists the languages of each model.
   language:
     name: Language
@@ -16,6 +16,12 @@ configuration:
   phrases:
     name: Phrases
     description: Words and names to favour, such as devices, rooms and scenes. Only add what is misheard.
+  delete_unused_models:
+    name: Delete unused models
+    description: Delete downloaded models that have not been in use for a while. Never the current one.
+  unused_model_days:
+    name: Days before deletion
+    description: Counted from when a model was last in use. Going back to a deleted model downloads it again.
   debug:
     name: Debug log
     description: Write what was said to the log.

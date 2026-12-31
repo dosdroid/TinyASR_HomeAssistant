@@ -19,6 +19,8 @@ options:
   threads: 4
   beam: 4
   phrases: []
+  delete_unused_models: true
+  unused_model_days: 14
   debug: false
 schema:
   # every model of TINYASR_REV; the image build stops if this list no longer fits
@@ -29,4 +31,6 @@ schema:
   beam: int(1,4)
   phrases:
     - str
+  delete_unused_models: bool
+  unused_model_days: int(1,365)
   debug: bool
