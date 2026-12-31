@@ -22,10 +22,26 @@ if [ ! -f "$file" ]; then
     got=$({ printf 'blob %d\0' "$(stat -c %s "$dir/download")"; cat "$dir/download"; } | sha1sum | cut -d' ' -f1)
     [ "$got" = "$id" ] || bashio::exit.nok "The downloaded model is damaged. Restart the app to try again."
     gunzip -c "$dir/download" > "$dir/unpacked"
+    sync "$dir/unpacked" # so that a power cut cannot leave a half-written model under the final name
     mv "$dir/unpacked" "$file"
     # the download, and this model's older versions
     find "$dir" -type f ! -name "$id.tzf" -delete
 fi
+
+# A model file's date is when it was last in use: the current one's is renewed every hour, and the others are deleted
+# once theirs is too old.
+tidy_models() {
+    touch "$file"
+    [ -n "$(option delete_unused_models)" ] || return 0
+    local days old
+    days=$(option unused_model_days)
+    find /data/models -type f ! -path "$file" -mmin "+$((days * 24 * 60))" -print -delete | while read -r old; do
+        bashio::log.info "Deleted the model $(basename "$(dirname "$old")"), not used for $days day(s)"
+    done
+    find /data/models -mindepth 1 -type d -empty -delete
+}
+tidy_models || bashio::log.warning "Could not tidy up the models"
+(while sleep 3600; do tidy_models || true; done) &
 
 args=(--model "$file" --vad /usr/share/tinyasr/silero_vad.onnx --threads "$(option threads)" --beam "$(option beam)")
 language=$(option language)
