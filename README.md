@@ -1,6 +1,6 @@
 # wyoming-tinyasr
 
-![TinyASR for Home Assistant: offline speech-to-text on CPU](docs/banner.png)
+![TinyASR for Home Assistant: local speech-to-text on CPU](docs/banner.png)
 
 Polish (also Czech and Slovak) speech-to-text for Home Assistant: [TinyASR](https://github.com/dkaraush/tinyasr)
 served over the [Wyoming](https://github.com/OHF-Voice/wyoming) protocol. CPU only.
